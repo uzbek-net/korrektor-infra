@@ -48,6 +48,11 @@ pub fn env_check() {
 }
 
 pub fn env_set_threads() {
+    if dotenv::var("THREADS").is_ok() {
+        println!("Found THREADS key in .env file, skipping");
+        return;
+    }
+
     let threads = num_cpus::get_physical() / 3;
     let mut file = OpenOptions::new()
         .write(true)
