@@ -19,4 +19,4 @@ clap = { version = "4.1.6", features = ["derive"] }
 dotenv = "0.15.0"
 termimad = "0.21.0"
 qalam-http = { path = "../qalam-http" }
-
+num_cpus = "1.15.0"

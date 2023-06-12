@@ -1372,6 +1372,7 @@ dependencies = [
  "actix-web",
  "clap",
  "dotenv",
+ "num_cpus",
  "qalam-http",
  "termimad",
 ]

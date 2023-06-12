@@ -1,3 +1,6 @@
+use std::fs::OpenOptions;
+use std::io::prelude::*;
+
 use crate::statics::ENV;
 
 pub fn env_create() {
@@ -41,5 +44,18 @@ pub fn env_check() {
                 ("THREADS", "1"),
             ]);
         }
+    }
+}
+
+pub fn env_set_threads() {
+    let threads = num_cpus::get_physical() / 3;
+    let mut file = OpenOptions::new()
+        .write(true)
+        .append(true)
+        .open("./.env")
+        .unwrap();
+
+    if let Err(e) = writeln!(file, "THREADS={threads}") {
+        eprintln!("Couldn't write to file: {}", e);
     }
 }

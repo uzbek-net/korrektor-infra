@@ -39,6 +39,9 @@ async fn main() {
 
     match args.command {
         Commands::Server => {
+            // Set calculated number of threads in .env file
+            env::env_set_threads();
+
             // Initialize dotenv configurations
             env::env_check();
 
